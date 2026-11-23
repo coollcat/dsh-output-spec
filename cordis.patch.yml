@@ -1,0 +1,14 @@
+# Terse output rule for every model request.
+#
+# The row is self-contained: no service is provided, nothing else depends on it.
+# Set `enabled: false` here or disable the plugin row in Plugins > Minimal output
+# style to fall back to the deployment's own prompt.
+
+- insert:
+    - id: dsh-output-spec
+      name: '@local/dsh-output-spec'
+      config:
+        enabled: true
+        # Default on: strip the time-context plugin's per-step clock notice from
+        # the model's messages. Set false to keep the host's time insertion.
+        suppressTimeContext: true

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Minimal output style",
+    "description": "Adds a terse output rule to the system prompt of every model request, so replies stop narrating process, restating the question, or asking follow-up questions. Also strips the per-step time notice by default.",
+    "detail": "docs/DETAIL.md"
+  }
+}
