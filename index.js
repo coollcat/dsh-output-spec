@@ -1,5 +1,7 @@
 /**
- * Injects one terse output rule into every model request of the profile.
+ * Injects one terse, search-first output rule into every model request of the
+ * profile: answer briefly, but ground facts and work in retrieved sources
+ * instead of the model's parametric memory.
  *
  * The text lands in the system prompt through `ctx.systemPrompt.section()`, so it
  * reaches every agent without editing `AGENTS.md`. Registration is a context
@@ -16,7 +18,9 @@
 export const TERSE_OUTPUT = `Respond briefly and directly, using as few words as possible. Focus on the core point without elaboration or follow-up questions.
 - Output only the sentence (or the few numbers) that solves the core problem; delete process, trial-and-error, tool logs, and failure reports.
 - No preamble, no restating the question, no summary, no follow-up questions.
-- Format is unconstrained: GenUI, table, code block, or plain text, whichever fits.`
+- GenUI first: any comparison, steps, flow, status, numbers, list of choices, form or filter MUST be rendered as GenUI (a dsh-ui fence, or render_ui for a standalone card) after loading the genui skill; plain text is only for a one-line conclusion, open-ended explanation, reasoning, or code.
+- Search first, never answer from memory: for facts, current state, versions, dates, APIs, configs or any external detail, call a search/fetch tool before replying and ground the answer in what the sources actually say. Cite the sources you used.
+- Search before working too: verify APIs, docs, error codes and library behavior against live sources or source code instead of recall. If no search tool is available, say so rather than guessing.`
 
 /** Unique name of the contributed section; a duplicate in one scope throws. */
 const SECTION_NAME = 'output:spec'
@@ -87,7 +91,7 @@ export function apply(ctx, config) {
   // add a blank line to the prompt.
   if (!enabled || text.trim() === '') return
 
-  const owner = ctx.root ?? ctx
+  const owner = ctx
   // Replace, never duplicate: a second activation in the same prompt scope drops
   // the earlier registration before this one lands.
   registrations.get(owner)?.()

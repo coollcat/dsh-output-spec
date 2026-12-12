@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-output-spec",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Injects a terse output rule into every model request's system prompt.",
+  "description": "Injects a terse, search-first output rule into every model request's system prompt.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

@@ -1,4 +1,4 @@
-# Terse output rule for every model request.
+# Terse output + search-first rule for every model request.
 #
 # The row is self-contained: no service is provided, nothing else depends on it.
 # Set `enabled: false` here or disable the plugin row in Plugins > Minimal output

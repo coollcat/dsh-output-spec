@@ -68,7 +68,11 @@ test('registers the exact terse-output section', () => {
   assert.equal(section.order, 10150)
   assert.equal(section.interpolate, false)
   assert.match(section.text, /^Respond briefly and directly, using as few words as possible\./)
-  assert.equal(section.text.split('\n').length, 4)
+  assert.equal(section.text.split('\n').length, 6)
+  assert.match(section.text, /Search first, never answer from memory/)
+  assert.match(section.text, /call a search\/fetch tool before replying/)
+  assert.match(section.text, /Search before working too/)
+  assert.match(section.text, /instead of recall/)
 })
 
 test('config defaults and overrides', () => {
